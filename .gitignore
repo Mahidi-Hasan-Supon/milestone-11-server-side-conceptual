@@ -1,0 +1,12 @@
+node_modules
+react-hook-auth-firebase-admin.json
+.env
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+# Firebase service account key
+react-hook-auth-firebase-admin.json
+.vercel
