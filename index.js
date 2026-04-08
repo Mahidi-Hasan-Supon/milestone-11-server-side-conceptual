@@ -212,7 +212,7 @@ async function run() {
 
 
   // user update or post data
-  app.post('/user', async(req,res)=>{
+  app.post('/users', async(req,res)=>{
     const userData = req.body 
 
     // user role set
@@ -258,6 +258,19 @@ async function run() {
   //   res.send({role:result?.role})
   // })
 
+  // manage users e sob gula users get admin page e 
+    app.get('/users' ,verifyJWT ,verifyADMIN , async(req , res)=>{
+      //2nd users admin email ta na pawer jonno $ne use and tokenemail
+      const adminEmail = req.tokenEmail
+      const result = await usersCollection.find({email:{$ne:adminEmail}}).toArray()
+      res.send(result)
+    })
+    // 1st sob gula users dekhanor jonno eta korsi
+    // app.get('/users' ,verifyJWT , async(req , res)=>{
+  
+    //   const result = await usersCollection.find().toArray()
+    //   res.send(result)
+    // })
 
 
   // become a seller request/post 
@@ -288,19 +301,6 @@ app.patch('/accept-seller' , verifyJWT,async(req,res)=>{
   res.send(result)
 })
 
-// manage users e sob gula users get admin page e 
-  app.get('/users' ,verifyJWT ,verifyADMIN , async(req , res)=>{
-    //2nd users admin email ta na pawer jonno $ne use and tokenemail
-    const adminEmail = req.tokenEmail
-    const result = await usersCollection.find({email:{$ne:adminEmail}}).toArray()
-    res.send(result)
-  })
-  // 1st sob gula users dekhanor jonno eta korsi
-  // app.get('/users' ,verifyJWT , async(req , res)=>{
-
-  //   const result = await usersCollection.find().toArray()
-  //   res.send(result)
-  // })
 
 
   // update user role 
